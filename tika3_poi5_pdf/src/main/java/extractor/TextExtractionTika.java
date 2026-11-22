@@ -1,6 +1,5 @@
 package extractor;
 
-import org.apache.tika.config.TikaConfig;
 import org.apache.tika.io.TikaInputStream;
 import org.apache.tika.metadata.Metadata;
 import org.apache.tika.parser.AutoDetectParser;
@@ -8,6 +7,7 @@ import org.apache.tika.parser.ParseContext;
 import org.apache.tika.parser.Parser;
 import org.apache.tika.sax.BodyContentHandler;
 import org.apache.tika.sax.TeeContentHandler;
+import org.apache.tika.sax.WriteOutContentHandler;
 import org.xml.sax.ContentHandler;
 
 import javax.xml.transform.OutputKeys;
@@ -25,8 +25,6 @@ public class TextExtractionTika {
     private final String xml;
 
     public TextExtractionTika(InputStream input) throws Exception {
-        input = TikaInputStream.get(input);
-
         StringWriter textBuffer = new StringWriter();
         StringWriter xmlBuffer = new StringWriter();
 
@@ -37,18 +35,18 @@ public class TextExtractionTika {
         Metadata md = new Metadata();
 
         ParseContext context = new ParseContext();
+        Parser parser = new AutoDetectParser();
 
-        TikaConfig config = TikaConfig.getDefaultConfig();
-        Parser parser = new AutoDetectParser(config);
-
-        parser.parse(input, handler, md, context);
+        try (TikaInputStream tikaInput = TikaInputStream.get(input)) {
+            parser.parse(tikaInput, handler, md, context);
+        }
 
         text = textBuffer.toString();
         xml = xmlBuffer.toString();
     }
 
     private ContentHandler getTextContentHandler(Writer writer) {
-        return new BodyContentHandler(writer);
+        return new BodyContentHandler(new WriteOutContentHandler(writer, -1));
     }
 
     private ContentHandler getXmlContentHandler(Writer writer) throws TransformerConfigurationException {
@@ -56,6 +54,8 @@ public class TextExtractionTika {
 
         TransformerHandler handler = factory.newTransformerHandler();
         handler.getTransformer().setOutputProperty(OutputKeys.METHOD, "xml");
+        handler.getTransformer().setOutputProperty(OutputKeys.ENCODING, "UTF-8");
+        handler.getTransformer().setOutputProperty(OutputKeys.INDENT, "yes");
         handler.setResult(new StreamResult(writer));
 
         return handler;

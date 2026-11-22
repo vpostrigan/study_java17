@@ -35,7 +35,7 @@ public class PdfRemoveText {
         // 3.5 inch x 252 points = 252 points (the height)
         // Rectangle envelope = new Rectangle(432, 252);
 
-        List<PdfCleanUpLocation> cleanUpLocations = new ArrayList<PdfCleanUpLocation>();
+        List<PdfCleanUpLocation> cleanUpLocations = new ArrayList<>();
         for (int page = 1; page <= pagesCount; page++) {
             cleanUpLocations.add(
                     new PdfCleanUpLocation(page, new Rectangle(175f, 5f, 375f, 40f), BaseColor.WHITE/* BaseColor.GRAY */));

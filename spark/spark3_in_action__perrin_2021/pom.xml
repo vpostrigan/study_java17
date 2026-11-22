@@ -15,17 +15,17 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <scala.version>2.12</scala.version>
-        <spark.version>3.5.7</spark.version>
+        <spark.version>3.5.9</spark.version>
         <spark-xml.version>0.18.0</spark-xml.version>
 
-        <postgresql.version>42.7.8</postgresql.version>
-        <mysql.version>8.0.33</mysql.version>
-        <informix-jdbc.version>4.10.8.1</informix-jdbc.version>
-        <delta.version>3.2.1</delta.version>
+        <postgresql.version>42.7.14</postgresql.version>
+        <mysql.version>26.7.0</mysql.version>
+        <informix-jdbc.version>4.50.14</informix-jdbc.version>
+        <delta.version>3.3.3</delta.version>
         <elasticsearch-hadoop.version>7.17.29</elasticsearch-hadoop.version>
         <elasticsearch-spark.version>7.17.29</elasticsearch-spark.version>
 
-        <metadata-extractor.version>2.19.0</metadata-extractor.version>
+        <metadata-extractor.version>2.22.0</metadata-extractor.version>
 
         <junit.version>4.13.2</junit.version>
     </properties>
@@ -38,7 +38,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.14.1</version>
+                    <version>3.16.0</version>
                     <configuration>
                         <source>17</source>
                         <target>17</target>
@@ -162,7 +162,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-shade-plugin</artifactId>
-                    <version>3.2.4</version>
+                    <version>3.6.2</version>
                     <executions>
                         <execution>
                             <phase>package</phase>
@@ -422,8 +422,8 @@
             <version>${postgresql.version}</version>
         </dependency>
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
             <version>${mysql.version}</version>
         </dependency>
         <dependency>
