@@ -1,0 +1,33 @@
+
+Run a Spark job within Amazon EMR in 15 minutes
+https://medium.com/big-data-on-amazon-elastic-mapreduce/run-a-spark-job-within-amazon-emr-in-15-minutes-68b02af1ae16
+
+AddInstanceFleet
+https://docs.aws.amazon.com/emr/latest/APIReference/API_AddInstanceFleet.html
+
+Amazon EMR 5.x release versions
+https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-5x.html
+
+About Amazon EMR Releases
+https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-components.html
+
+Amazon EMR
+https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-overview.html
+
+Add a Spark step
+https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-submit-step.html
+
+
+apache / spark / examples
+https://github.com/apache/spark/tree/master/examples/src/main/java/org/apache/spark/examples
+
+
+aws-doc-sdk-examples
+https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/usecases/creating_first_project
+https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javav2/example_code/ec2/src/main/java/com/example/ec2/DescribeVPCs.java
+
+Set up the AWS SDK for Java 2.x
+https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/setup.html#setup-install
+
+aws-sdk-java-v2
+https://github.com/aws/aws-sdk-java-v2/
